@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CollegeHQ{% endblock %}
+
+{% block content %}
+
+    <h1>Hello, {{ username }}!</h1>
+
+    <section class="gpa-section">
+        <div class="gpa-item">
+            <h2>Cummulative GPA</h2>
+            <h3>3.72</h3>
+            <h4>Out of 4.0</h4>
+        </div>
+        <div class="gpa-item">
+            <h2>Semester GPA</h2>
+            <h3>3.80</h3>
+            <h4>Out of 4.0</h4>
+        </div>
+        <div class="gpa-item">
+            <h2>Credits Earned</h2>
+            <h3>48</h3>
+            <h4>Towards Graduation</h4>
+        </div>
+        <div class="gpa-item">
+            <h2>Assignments Due</h2>
+            <h3>3</h3>
+            <h4>This Week</h4>
+        </div>
+    </section>
+    <section class="grades-assignments-section">
+        <div class="grades-section">
+            <h2>My Courses</h2>
+            <div class="grade-line">
+                <div class="grade-line-title">
+                    <h2>Calculus I</h2>
+                    <p>96%</p>
+                </div>
+                <progress value="96" max="100"></progress>
+            </div>
+            <div class="grade-line">
+                <div class="grade-line-title">
+                    <h2>Intro to Computer Science</h2>
+                    <p>98%</p>
+                </div>
+                <progress value="98" max="100"></progress>
+            </div>
+            <div class="grade-line">
+                <div class="grade-line-title">
+                    <h2>English Composition II</h2>
+                    <p>88%</p>
+                </div>
+                <progress value="88" max="100"></progress>
+            </div>
+            <div class="grade-line">
+                <div class="grade-line-title">
+                    <h2>General Psychology</h2>
+                    <p>93%</p>
+                </div>
+                <progress value="93" max="100"></progress>
+            </div>
+            <div class="grade-line">
+                <div class="grade-line-title">
+                    <h2>World History</h2>
+                    <p>92%</p>
+                </div>
+                <progress value="92" max="100"></progress>
+            </div>
+        </div>
+        <div class="assignment-section">
+            <h2>Upcoming Assignments</h2>
+            <div class="assignment-item">
+                <input type="checkbox">
+                <div class="assignment-info">
+                    <h3>Problem Set 5</h3>
+                    <p>Calculus I</p>
+                </div>
+                <p class="due-date">Dec 16</p>
+            </div>
+            <div class="assignment-item">
+                <input type="checkbox">
+                <div class="assignment-info">
+                    <h3>Programming Project</h3>
+                    <p>Intro to Computer Science</p>
+                </div>
+                <p class="due-date">Dec 16</p>
+            </div>
+            <div class="assignment-item">
+                <input type="checkbox">
+                <div class="assignment-info">
+                    <h3>Research Essay</h3>
+                    <p>English Composition II</p>
+                </div>
+                <p class="due-date">Dec 16</p>
+            </div>
+        </div>
+    </section>
+    </section>
+
+{% endblock %}
