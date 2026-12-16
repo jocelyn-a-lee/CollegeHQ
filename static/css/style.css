@@ -6,13 +6,33 @@
     --text: #203B32;
     --white: #FFFFFF;
 }
+@font-face {
+    font-family: 'Open Sauce';
+    src: url('../fonts/OpenSauceOne-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
 
+@font-face {
+    font-family: 'Open Sauce';
+    src: url('../fonts/OpenSauceOne-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Open Sauce';
+    src: url('../fonts/OpenSauceOne-LightItalic.ttf') format('truetype');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
 
 body {
     margin: 0;
     display: flex;
     min-height: 100vh;
-    font-family: Arial, sans-serif;
+    font-family: 'Open Sauce', sans-serif;
+    font-weight: 300;
     margin: 0;
     color: var(--text);
     background-color: var(--background);
@@ -24,6 +44,15 @@ body {
     background-color: var(--mint);
     padding: 20px;
     margin-right: 10px;
+}
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
 }
 
 .main-content {
@@ -56,6 +85,10 @@ body {
 .sidebar a:hover {
     background-color: #E6F5ED;
 }
+
+.h1 {
+    font-weight: 1000;
+}
 .gpa-item {
     background-color: var(--mint);
     padding: 16px;
@@ -80,7 +113,9 @@ body {
 .gpa-item h4 {
     margin: 8px 0 0 0;
     font-size: 12px;
-    font-family: Arial Light, sans-serif;
+    font-family: 'Open Sauce', sans-serif;
+    font-weight: 300;
+    font-style: italic;
     color: #6f8c83;
 }
 .grades-assignments-section {
@@ -172,9 +207,90 @@ body {
     background-color: #43866B;
 }
 .assignment-item input[type="checkbox"]:checked::after {
-    content: "♥";
+    content: "\2713";
     color: white;
     display: block;
     text-align: center;
     font-size: 14px;
+}
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    .main-content {
+        width: 100%;
+        box-sizing: border-box;
+        min-width: 0;
+        padding: 16px;
+    }
+    .sidebar nav{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+    .sidebar .sidebar-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background-color: var(--soft-mint);
+        border-radius: 8px;
+    }
+    .sidebar {
+        display: block;
+        position: static;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0 16px;
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: max-height 0.35s ease,
+                    padding 0.35s ease,
+                    visibility 0.35s;
+    }
+    .sidebar.open {
+        max-height: 600px;
+        padding: 16px;
+        visibility: visible;
+    }
+    .sidebar .logo{
+        display: none;
+    }
+    .mobile-header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        background-color: var(--mint);
+        margin: 0;
+        box-sizing: border-box;
+        height: 60px;
+        width: 100%;
+    }
+    .mobile-header button {
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+    .mobile-header .logo {
+        margin: 0;
+        width: 175px;
+        height: auto;
+        display: block;
+    }
+    .gpa-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .grades-assignments-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (min-width: 769px) {
+    .mobile-header{
+        display: none;
+    }
 }
