@@ -27,35 +27,35 @@
             <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CollegeHQ Logo" class="logo">
             <div class="sidebar-item">
                 <img src="{{ url_for('static', filename='images/icons/dashboard.svg') }}" alt="Dashboard Icon" class="sidebar-icon">
-                <a href="/">Dashboard</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
             </div>
             <div class="sidebar-item">
                 <img src="{{ url_for('static', filename='images/icons/assignments.svg') }}" alt="Assignments Icon" class="sidebar-icon">
-                <a href="#">Assignments</a>
+                <a href="{{ url_for('assignments') }}">Assignments</a>
             </div>
             <div class="sidebar-item">
                 <img src="{{ url_for('static', filename='images/icons/courses.svg') }}" alt="Courses Icon" class="sidebar-icon">
-                <a href="#">Courses</a>
+                <a href="{{ url_for('courses') }}">Courses</a>
             </div>
             <div class="sidebar-item">
                 <img src="{{ url_for('static', filename='images/icons/grades.svg') }}" alt="Grades Icon" class="sidebar-icon">
-                <a href="#">Grades</a>
+                <a href="{{ url_for('grades') }}">Grades</a>
             </div>
             <div class="sidebar-item">
                 <img src="{{ url_for('static', filename='images/icons/gpa.svg') }}" alt="GPA Icon" class="sidebar-icon">
-                <a href="#">GPA</a>
+                <a href="{{ url_for('gpa') }}">GPA</a>
             </div>
             <div class="sidebar-item">
                 <img src="{{ url_for('static', filename='images/icons/calendar.svg') }}" alt="Calendar Icon" class="sidebar-icon">
-                <a href="#">Calendar</a>
+                <a href="{{ url_for('calendar') }}">Calendar</a>
             </div>
             <div class="sidebar-item">
                 <img src="{{ url_for('static', filename='images/icons/schedule.svg') }}" alt="Schedule Icon" class="sidebar-icon">
-                <a href="#">Schedule</a>
+                <a href="{{ url_for('schedule') }}">Schedule</a>
             </div>
             <div class="sidebar-item">
                 <img src="{{ url_for('static', filename='images/icons/settings.svg') }}" alt="Settings Icon" class="sidebar-icon">
-                <a href="#">Settings</a>
+                <a href="{{ url_for('settings') }}">Settings</a>
             </div>
         </nav>
     </aside>

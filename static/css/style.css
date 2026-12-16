@@ -130,9 +130,6 @@ body {
     border-radius: 8px;
     width: 200px;
 }
-.grade-line {
-
-}
 .grade-line-title {
     font-size: 14px;
     margin: 0;
@@ -183,7 +180,12 @@ body {
 }
 
 .assignment-info p {
-    margin: 0;
+    margin: 8px 0 0 0;
+    font-size: 12px;
+    font-family: 'Open Sauce', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    color: #6f8c83;
 }
 .logo {
     width: 100%;
@@ -213,6 +215,155 @@ body {
     text-align: center;
     font-size: 14px;
 }
+
+.reminders-classes-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.reminders-section {
+    background-color: var(--white);
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.reminders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.reminder-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--soft-mint);
+    margin-bottom: 12px;
+    border-radius: 8px;
+    padding: 8px;
+}
+.reminder-info {
+    flex: 1;
+}
+.reminder-info h3 {
+    margin: 0 0 4px 0;
+}
+
+.reminder-info p {
+    margin: 0;
+}
+
+.reminder-item input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #43866B;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.reminder-item input[type="checkbox"]:checked {
+    background-color: #43866B;
+}
+.reminder-item input[type="checkbox"]:checked::after {
+    content: "\2713";
+    color: white;
+    display: block;
+    text-align: center;
+    font-size: 14px;
+}
+
+.reminders-section button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #43866B;
+    font-size: 16px;
+}
+
+.reminder-info p {
+    margin: 8px 0 0 0;
+    font-size: 12px;
+    font-family: 'Open Sauce', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    color: #6f8c83;
+}
+
+.classes-section {
+    background-color: var(--white);
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.classes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.classes-section button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #43866B;
+    font-size: 16px;
+}
+
+.today-date {
+    margin: -25px 0 0 0;
+    font-size: 12px;
+    font-family: 'Open Sauce', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    color: #6f8c83;
+}
+
+.class-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    padding: 8px;
+}
+.class-time {
+    justify-content: left;
+    width: 70px;
+    flex-shrink: 0;
+}
+.class-time p,
+.class-info h3,
+.class-info p {
+    margin: 0;
+}
+.start-time {
+    font-size: 14.5px;
+    font-weight: bold;
+    color: var(--text);
+}
+.end-time {
+    font-size: 12px;
+    color: var(--sage);
+    margin-top: -5px;
+}
+.class-info {
+    flex: 1;
+    background-color: var(--soft-mint);
+    padding: 8px 12px;
+    border-left: 4px solid var(--sage);
+    border-radius: 8px;
+    height: 90%;
+    margin:0;
+}
+
 @media (max-width: 768px) {
     body {
         flex-direction: column;
@@ -285,7 +436,7 @@ body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
-    .grades-assignments-section {
+    .grades-assignments-section, .reminders-classes-section {
         grid-template-columns: minmax(0, 1fr);
     }
 }
