@@ -160,7 +160,23 @@ An ongoing record of the development, technical decisions, challenges, and miles
 - Reminder management buttons are not yet functional.
 - Data persistence has not been implemented.
 
+---
+
+### v0.1.3 – Navigation Refinement
+
+**Completed**
+- Implemented dynamic active navigation states using Jinja conditionals.
+- Added full-item hover effects with smooth transitions.
+- Restructured sidebar navigation to make entire navigation items clickable.
+- Refined navigation styling and alignment.
+
+**Concepts Learned**
+- Jinja conditional statements.
+- Flask's `request.endpoint`.
+- CSS specificity and combined class selectors.
+- Semantic anchor elements and clickable navigation containers.
+
 **Next Milestone: v0.2.0**
-- Introduce dynamic Python data structures.
-- Render courses, assignments, reminders, and schedules using Jinja loops.
-- Begin implementing individual page functionality.
+- Transition from hardcoded HTML to dynamic Python data.
+- Implement Jinja loops for dashboard widgets.
+- Begin developing functional academic management tools.

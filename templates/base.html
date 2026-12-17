@@ -25,38 +25,38 @@
     <aside class="sidebar">
         <nav>
             <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CollegeHQ Logo" class="logo">
-            <div class="sidebar-item">
+            <a class="sidebar-item {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
                 <img src="{{ url_for('static', filename='images/icons/dashboard.svg') }}" alt="Dashboard Icon" class="sidebar-icon">
-                <a href="{{ url_for('dashboard') }}">Dashboard</a>
-            </div>
-            <div class="sidebar-item">
+                <span>Dashboard</span>
+            </a>
+            <a class="sidebar-item {% if request.endpoint == 'assignments' %}active{% endif %}" href="{{ url_for('assignments') }}">
                 <img src="{{ url_for('static', filename='images/icons/assignments.svg') }}" alt="Assignments Icon" class="sidebar-icon">
-                <a href="{{ url_for('assignments') }}">Assignments</a>
-            </div>
-            <div class="sidebar-item">
+                <span>Assignments</span>
+            </a>
+            <a class="sidebar-item {% if request.endpoint == 'courses' %}active{% endif %}" href="{{ url_for('courses') }}">
                 <img src="{{ url_for('static', filename='images/icons/courses.svg') }}" alt="Courses Icon" class="sidebar-icon">
-                <a href="{{ url_for('courses') }}">Courses</a>
-            </div>
-            <div class="sidebar-item">
+                <span>Courses</span>
+            </a>
+            <a class="sidebar-item {% if request.endpoint == 'grades' %}active{% endif %}" href="{{ url_for('grades') }}">
                 <img src="{{ url_for('static', filename='images/icons/grades.svg') }}" alt="Grades Icon" class="sidebar-icon">
-                <a href="{{ url_for('grades') }}">Grades</a>
-            </div>
-            <div class="sidebar-item">
+                <span>Grades</span>
+            </a>
+            <a class="sidebar-item {% if request.endpoint == 'gpa' %}active{% endif %}" href="{{ url_for('gpa') }}">
                 <img src="{{ url_for('static', filename='images/icons/gpa.svg') }}" alt="GPA Icon" class="sidebar-icon">
-                <a href="{{ url_for('gpa') }}">GPA</a>
-            </div>
-            <div class="sidebar-item">
+                <span>GPA</span>
+            </a>
+            <a class="sidebar-item {% if request.endpoint == 'calendar' %}active{% endif %}" href="{{ url_for('calendar') }}">
                 <img src="{{ url_for('static', filename='images/icons/calendar.svg') }}" alt="Calendar Icon" class="sidebar-icon">
-                <a href="{{ url_for('calendar') }}">Calendar</a>
-            </div>
-            <div class="sidebar-item">
+                <span>Calendar</span>
+            </a>
+            <a class="sidebar-item {% if request.endpoint == 'schedule' %}active{% endif %}" href="{{ url_for('schedule') }}">
                 <img src="{{ url_for('static', filename='images/icons/schedule.svg') }}" alt="Schedule Icon" class="sidebar-icon">
-                <a href="{{ url_for('schedule') }}">Schedule</a>
-            </div>
-            <div class="sidebar-item">
+                <span>Schedule</span>
+            </a>
+            <a class="sidebar-item {% if request.endpoint == 'settings' %}active{% endif %}" href="{{ url_for('settings') }}">
                 <img src="{{ url_for('static', filename='images/icons/settings.svg') }}" alt="Settings Icon" class="sidebar-icon">
-                <a href="{{ url_for('settings') }}">Settings</a>
-            </div>
+                <span>Settings</span>
+            </a>
         </nav>
     </aside>
 
