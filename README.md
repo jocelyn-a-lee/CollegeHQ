@@ -2,7 +2,7 @@
 
 **Your academic life, all in one place.**
 
-![Version](https://img.shields.io/badge/version-0.1.2-43866B)
+![Version](https://img.shields.io/badge/version-0.1.3-43866B)
 ![Status](https://img.shields.io/badge/status-in%20development-B8E8D0)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
@@ -39,6 +39,10 @@ Built for students, by a student, CollegeHQ aims to simplify academic organizati
 - Calendar
 - Schedule
 - Settings
+
+- Dynamic active-page highlighting
+- Fully clickable navigation items
+- Smooth hover transitions
 
 All eight pages are connected through Flask routing and Jinja template inheritance.
 
@@ -182,6 +186,7 @@ CollegeHQ/
 | v0.1.0 | Initial dashboard prototype | Complete |
 | v0.1.1 | Mobile responsiveness and branding | Complete |
 | v0.1.2 | Dashboard expansion and page navigation | Complete |
+| v0.1.3 | Navigation refinement | Complete |
 | v0.2.0 | Dynamic data and page functionality | Up next |
 | v0.3.0 | Database integration | Planned |
 | v0.4.0 | Academic calculations | Planned |
