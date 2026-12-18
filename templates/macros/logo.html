@@ -1,0 +1,9 @@
+{% macro logo() %}
+    <img class="logo logo-light"
+        src="{{ url_for('static', filename='images/logo-light.png') }}"
+        alt="CollegeHQ">
+
+    <img class="logo logo-dark"
+        src="{{ url_for('static', filename='images/logo-dark.png') }}"
+        alt="CollegeHQ">
+{% endmacro %}

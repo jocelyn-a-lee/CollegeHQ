@@ -1,6 +1,7 @@
-
+{% from "macros/icons.html" import icon %}
+{% from "macros/logo.html" import logo %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,52 +10,56 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <script>
+        const savedTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
 </head>
 <body>
     
     <header class="mobile-header">
         <button class="menu-toggle" onclick="toggleSidebar()">
-            <img src="{{ url_for('static', filename='images/icons/menu.svg') }}" alt="Menu" srcset="">
+            {{ icon("menu") }}
         </button>
-        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CollegeHQ Logo" class="logo">
+        {{ logo() }}
         <button class="profile-button">
-            <img src="{{ url_for('static', filename='images/icons/profile.svg') }}" alt="Profile" srcset="">
+            {{ icon("profile") }}
         </button>
     </header>
 
     <aside class="sidebar">
         <nav>
-            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CollegeHQ Logo" class="logo">
+            {{ logo() }}
             <a class="sidebar-item {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
-                <img src="{{ url_for('static', filename='images/icons/dashboard.svg') }}" alt="Dashboard Icon" class="sidebar-icon">
+                {{ icon("dashboard") }}
                 <span>Dashboard</span>
             </a>
             <a class="sidebar-item {% if request.endpoint == 'assignments' %}active{% endif %}" href="{{ url_for('assignments') }}">
-                <img src="{{ url_for('static', filename='images/icons/assignments.svg') }}" alt="Assignments Icon" class="sidebar-icon">
+                {{ icon("assignments") }}
                 <span>Assignments</span>
             </a>
             <a class="sidebar-item {% if request.endpoint == 'courses' %}active{% endif %}" href="{{ url_for('courses') }}">
-                <img src="{{ url_for('static', filename='images/icons/courses.svg') }}" alt="Courses Icon" class="sidebar-icon">
+                {{ icon("courses") }}
                 <span>Courses</span>
             </a>
             <a class="sidebar-item {% if request.endpoint == 'grades' %}active{% endif %}" href="{{ url_for('grades') }}">
-                <img src="{{ url_for('static', filename='images/icons/grades.svg') }}" alt="Grades Icon" class="sidebar-icon">
+                {{ icon("grades") }}
                 <span>Grades</span>
             </a>
             <a class="sidebar-item {% if request.endpoint == 'gpa' %}active{% endif %}" href="{{ url_for('gpa') }}">
-                <img src="{{ url_for('static', filename='images/icons/gpa.svg') }}" alt="GPA Icon" class="sidebar-icon">
+                {{ icon("gpa") }}
                 <span>GPA</span>
             </a>
             <a class="sidebar-item {% if request.endpoint == 'calendar' %}active{% endif %}" href="{{ url_for('calendar') }}">
-                <img src="{{ url_for('static', filename='images/icons/calendar.svg') }}" alt="Calendar Icon" class="sidebar-icon">
+                {{ icon("calendar") }}
                 <span>Calendar</span>
             </a>
             <a class="sidebar-item {% if request.endpoint == 'schedule' %}active{% endif %}" href="{{ url_for('schedule') }}">
-                <img src="{{ url_for('static', filename='images/icons/schedule.svg') }}" alt="Schedule Icon" class="sidebar-icon">
+                {{ icon("schedule") }}
                 <span>Schedule</span>
             </a>
             <a class="sidebar-item {% if request.endpoint == 'settings' %}active{% endif %}" href="{{ url_for('settings') }}">
-                <img src="{{ url_for('static', filename='images/icons/settings.svg') }}" alt="Settings Icon" class="sidebar-icon">
+                {{ icon("settings") }}
                 <span>Settings</span>
             </a>
         </nav>

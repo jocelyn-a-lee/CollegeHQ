@@ -10,181 +10,103 @@
     <section class="gpa-section">
         <div class="gpa-item">
             <h2>Cumulative GPA</h2>
-            <h3>3.72</h3>
-            <h4>Out of 4.0</h4>
+            <h3>{{ "%.2f"|format(cumulative_gpa) }}</h3>
+            <h4>Including current semester</h4>
         </div>
         <div class="gpa-item">
             <h2>Semester GPA</h2>
-            <h3>3.80</h3>
+            <h3>{{ "%.2f"|format(semester_gpa) }}</h3>
             <h4>Out of 4.0</h4>
         </div>
         <div class="gpa-item">
             <h2>Credits Earned</h2>
-            <h3>48</h3>
-            <h4>Towards Graduation</h4>
+            <h3>{{ earned_credits }}</h3>
+            <h4>+{{ current_credits }} credits in progress</h4>
         </div>
         <div class="gpa-item">
             <h2>Assignments Due</h2>
-            <h3>3</h3>
-            <h4>This Week</h4>
+            <h3>{{ upcoming_count }}</h3>
+            <h4>Next 7 days</h4>
         </div>
     </section>
     <section class="grades-assignments-section">
         <div class="grades-section">
             <h2>My Courses</h2>
-            <div class="grade-line">
-                <div class="grade-line-title">
-                    <h2>Calculus I</h2>
-                    <p>96%</p>
+            {% for course in courses %}
+                <div class="grade-line">
+                    <div class="grade-line-title">
+                        <h2>{{ course.name }}</h2>
+                        <p>{{ course.grade }}%</p>
+                    </div>
+                    <progress value="{{ course.grade }}"" max="100"></progress>
                 </div>
-                <progress value="96" max="100"></progress>
-            </div>
-            <div class="grade-line">
-                <div class="grade-line-title">
-                    <h2>Intro to Computer Science</h2>
-                    <p>98%</p>
-                </div>
-                <progress value="98" max="100"></progress>
-            </div>
-            <div class="grade-line">
-                <div class="grade-line-title">
-                    <h2>English Composition II</h2>
-                    <p>88%</p>
-                </div>
-                <progress value="88" max="100"></progress>
-            </div>
-            <div class="grade-line">
-                <div class="grade-line-title">
-                    <h2>General Psychology</h2>
-                    <p>93%</p>
-                </div>
-                <progress value="93" max="100"></progress>
-            </div>
-            <div class="grade-line">
-                <div class="grade-line-title">
-                    <h2>World History</h2>
-                    <p>92%</p>
-                </div>
-                <progress value="92" max="100"></progress>
-            </div>
+            {% endfor %}
         </div>
         <div class="assignment-section">
             <h2>Upcoming Assignments</h2>
-            <div class="assignment-item">
-                <input type="checkbox">
-                <div class="assignment-info">
-                    <h3>Problem Set 5</h3>
-                    <p>Calculus I</p>
+            {% for assignment in assignments %}
+                <div class="assignment-item">
+                    <input type="checkbox" {% if assignment.completed %}checked{% endif %}>
+                    <div class="assignment-info">
+                        <h3>{{ assignment.name}}</h3>
+                        <p>{{ course_lookup[assignment.course_id] }}</p>
+                    </div>
+                    <p class="due-date">{{ assignment.due_date.strftime("%b %d") }}</p>
                 </div>
-                <p class="due-date">Dec 16</p>
-            </div>
-            <div class="assignment-item">
-                <input type="checkbox">
-                <div class="assignment-info">
-                    <h3>Programming Project</h3>
-                    <p>Intro to Computer Science</p>
-                </div>
-                <p class="due-date">Dec 22</p>
-            </div>
-            <div class="assignment-item">
-                <input type="checkbox">
-                <div class="assignment-info">
-                    <h3>Research Essay</h3>
-                    <p>English Composition II</p>
-                </div>
-                <p class="due-date">Dec 29</p>
-            </div>
+            {% endfor %}
         </div>
     </section>
     <section class="reminders-classes-section">
         <section class="reminders-section">
             <div class="reminders-header">
                 <h2>Reminders</h2>
-                <button class="add-reminder-button">
-                    <img src="{{ url_for('static', filename='images/icons/add.svg') }}" alt="Add Reminder" srcset="">
+                <button class="icon">
+                    {{ icon("add") }}
                 </button>
             </div>
-            <div class="reminder-item">
-                <input type="checkbox">
-                <div class="reminder-info">
-                    <h3>Meet with Advisor</h3>
-                    <p>Tomorrow</p>
+            {% for reminder in reminders %}
+                <div class="reminder-item">
+                    <input type="checkbox" {% if reminder.completed %}checked{% endif %}>
+                    <div class="reminder-info">
+                        <h3>{{ reminder.name}}</h3>
+                        <p>{{ reminder.due_date.strftime("%b %d") }}</p>
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="icon">
+                            {{ icon("edit") }}
+                        </button>
+                        <button class="icon">
+                            {{ icon("delete") }}
+                        </button>
+                    </div>
                 </div>
-                <div class="reminder-actions">
-                    <button class="edit-reminder-button">
-                        <img src="{{ url_for('static', filename='images/icons/edit.svg') }}" alt="Edit Reminder" srcset="">
-                    </button>
-                    <button class="delete-reminder-button">
-                        <img src="{{ url_for('static', filename='images/icons/delete.svg') }}" alt="Delete Reminder" srcset="">
-                    </button>
-                </div>
-            </div>
-            <div class="reminder-item">
-                <input type="checkbox">
-                <div class="reminder-info">
-                    <h3>Submit Scholarship Application</h3>
-                    <p>Dec 17</p>
-                </div>
-                <div class="reminder-actions">
-                    <button class="edit-reminder-button">
-                        <img src="{{ url_for('static', filename='images/icons/edit.svg') }}" alt="Edit Reminder" srcset="">
-                    </button>
-                    <button class="delete-reminder-button">
-                        <img src="{{ url_for('static', filename='images/icons/delete.svg') }}" alt="Delete Reminder" srcset="">
-                    </button>
-                </div>
-            </div>
-            <div class="reminder-item">
-                <input type="checkbox">
-                <div class="reminder-info">
-                    <h3>Attend Career Fair</h3>
-                    <p>Dec 22</p>
-                </div>
-                <div class="reminder-actions">
-                    <button class="edit-reminder-button">
-                        <img src="{{ url_for('static', filename='images/icons/edit.svg') }}" alt="Edit Reminder" srcset="">
-                    </button>
-                    <button class="delete-reminder-button">
-                        <img src="{{ url_for('static', filename='images/icons/delete.svg') }}" alt="Delete Reminder" srcset="">
-                    </button>
-                </div>
-            </div>
+            {% endfor %}
         </section>
         <section class="classes-section">
             <div class="classes-header">
                 <h2>Today's Classes</h2>
-                <a href="{{ url_for('calendar') }}" class="view-calendar-button">
-                    <img src="{{ url_for('static', filename='images/icons/calendar.svg') }}" alt="Calendar" srcset="">
+                <a href="{{ url_for('calendar') }}" class="icon">
+                    {{ icon("calendar") }}
                 </a>
             </div>
-            <p class="today-date">Wednesday, December 16</p>
-            <div class="class-item">
-                <div class="class-time">
-                    <p class="start-time">9:00 AM</p><p class="end-time">9:50 AM</p>
+            <p class="today-date">{{ today_date }}</p>
+            {% for meeting in today_class %}
+                <div class="class-item">
+                    <div class="class-time">
+                        <p class="start-time">{{ meeting.start_time }}</p><p class="end-time">{{ meeting.end_time }}</p>
+                    </div>
+                    <div class="class-info">
+                        <h3>{{ course_lookup[meeting.course_id] }}</h3>
+                        <p>{{ meeting.location }}</p>
+                    </div>
                 </div>
-                <div class="class-info">
-                    <h3>Calculus I</h3>
-                    <p>Science 204</p>
+            {% else %}
+                <div class="no-class">
+                    {{ icon("calendar") }}
+                    <h2>No Classes Today!</h2>
+                    <p>Enjoy a little break.</p>
                 </div>
-            </div>
-            <div class="class-item">
-                <div class="class-time">
-                    <p class="start-time">11:00 AM</p><p class="end-time">11:50 AM</p>
-                </div>
-                <div class="class-info">
-                    <h3>Intro to CS</h3>
-                    <p>Tech 112</p>
-                </div>
-            </div>
-            <div class="class-item">
-                <div class="class-time">
-                    <p class="start-time">2:00 PM</p><p class="end-time">2:50 PM</p>
-                </div>
-                <div class="class-info">
-                    <h3>General Psychology</h3>
-                    <p>Humanities 103</p>
-                </div>
-            </div>
+            {% endfor %}
         </section>
     </section>
 

@@ -29,6 +29,12 @@ Built for students, by a student, CollegeHQ aims to simplify academic organizati
 - Today's Classes widget with timeline-style class entries
 - Reminders widget with completion checkboxes and management controls
 - Calendar navigation shortcut
+- Dynamic dashboard statistics
+- Automatic credit-weighted GPA calculations
+- Live cumulative GPA projections
+- Academic history and earned credit tracking
+- Daily class schedule filtering
+- Upcoming assignment tracking
 
 ### Navigation
 - Dashboard
@@ -56,6 +62,7 @@ All eight pages are connected through Flask routing and Jinja template inheritan
 - SVG interface icons
 - Custom heart-shaped completion indicators
 - Custom favicon
+- Light and dark mode with persistent preferences
 
 ## Current Development Status
 
@@ -63,16 +70,13 @@ CollegeHQ is currently in early development.
 
 The dashboard interface and navigation system have been implemented. Academic information is currently displayed using fictional sample data, and the additional pages serve as placeholders for future functionality.
 
-Reminder management, academic calculations, persistent storage, and user authentication have not yet been implemented.
+Reminder management, persistent storage, and user authentication have not yet been implemented.
 
 ## Planned Features
 
 - Dynamic course and assignment management
-- Automatic grade calculations
-- Semester and cumulative GPA calculators
 - Interactive academic calendar
 - Personalized class schedules
-- Automatic daily class filtering
 - Functional reminder management
 - Persistent database storage
 - User accounts and authentication

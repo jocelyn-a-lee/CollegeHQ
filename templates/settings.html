@@ -6,4 +6,23 @@
 {% block content %}
     <h1>Settings</h1>
 
+    <section class="appearance">
+        <h2>Appearance</h2>
+        <p>Choose how CollegeHQ appears on your screen.</p>
+        <div class="appearance-options">
+            <button class="theme-card" type="button"
+                    data-theme-choice="light"
+                    onclick="setTheme('light')">
+                {{ icon("light-mode") }}
+                <span class="theme-name">Light mode</span>
+            </button>
+
+            <button class="theme-card" type="button"
+                    data-theme-choice="dark"
+                    onclick="setTheme('dark')">
+                {{ icon("dark-mode") }}
+                <span class="theme-name">Dark mode</span>
+            </button>
+        </div>
+    </section>
 {% endblock %}  

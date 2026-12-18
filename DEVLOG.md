@@ -180,3 +180,33 @@ An ongoing record of the development, technical decisions, challenges, and miles
 - Transition from hardcoded HTML to dynamic Python data.
 - Implement Jinja loops for dashboard widgets.
 - Begin developing functional academic management tools.
+
+---
+
+## Day 4 | December 17, 2026
+
+**Version: v0.2.0 (In Development)**
+
+### Development
+- Implemented dynamic course, assignment, reminder, and schedule data.
+- Added automatic date and daily schedule filtering.
+- Implemented upcoming assignment calculations.
+- Refactored backend logic into reusable helper functions.
+- Implemented credit-weighted semester GPA calculations.
+- Introduced academic history data.
+- Added automatic earned credits and credits in progress.
+- Implemented live cumulative GPA calculations, including current semester grades.
+- Completed regression and acceptance testing.
+
+### Design
+- Refined dashboard statistics and information hierarchy.
+
+### Business & Branding
+- Purchased the official CollegeHQ domain: mycollegehq.com.
+- Published founder introduction content.
+- Conducted preliminary trademark research.
+
+### Next Steps
+- Begin individual page development.
+- Build the Courses page.
+- Continue developing v0.2.0.
