@@ -212,7 +212,7 @@ def get_grade_points(grade):
     elif grade <= 59:
         return 0.0
 
-def calculate_semester_gpa(courses):
+def calculate_gpa(courses):
     total_credits = 0
     total_quality_points = 0
     for course in courses:
@@ -249,10 +249,10 @@ def dashboard():
     course_lookup = build_course_lookup(course_data)
     today_classes = get_today_classes(schedule_data, today)
     upcoming_assignments = get_upcoming_assignments(assignment_data, today)
-    semester_gpa=calculate_semester_gpa(course_data)
+    semester_gpa=calculate_gpa(course_data)
     earned_credits=calculate_earned_credits(academic_history)
     current_credits= calculate_current_credits(course_data)
-    cumulative_gpa = calculate_semester_gpa(all_courses)
+    cumulative_gpa = calculate_gpa(all_courses)
     return render_template(
         "dashboard.html",
         username="Alex",
